@@ -1,0 +1,12 @@
+# my_elevation_mapping_config.yaml
+
+# Point cloud topics to subscribe to
+input_sources:
+  velodyne:
+    type: PointCloud2
+    topic: /velodyne_points
+    quqeue_size: 1
+    publish_on_update: true
+    sensor_processor:
+      # Sensor prototype with VLP-16
+      type: laser

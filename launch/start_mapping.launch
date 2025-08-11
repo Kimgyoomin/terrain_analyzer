@@ -1,0 +1,19 @@
+<launch>
+
+    <node pkg="elevation_mapping" type="elevation_mapping" name="elevation_mapping" output="screen">
+        <rosparam command="load" file="$(find terrain_analyzer)/config/pongbot_config.yaml"/>
+    </node>
+
+    <node pkg="octomap_server" type="octomap_server_node" name="octomap_server">
+        <param name="resolution" value="0.05" />
+        
+        <param name="frame_id" value="odom" />
+        
+        <param name="base_frame_id" value="BODY" />
+
+        <remap from="cloud_in" to="/FrontCamera/depth/color/points" />
+    </node>
+
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find elevation_mapping_demos)/rviz/elevation_map_visualization_pointcloud.rviz" />
+
+</launch>

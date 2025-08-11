@@ -1,0 +1,12 @@
+<launch>
+
+    <include file="$(find elevation_mapping_demos)/launch/realsense_demo.launch" />
+    
+    <!-- frame override -->
+    <rosparam command="load" file="$(find terrain_analyzer)/params/frames_override.yaml" />
+
+    <node pkg="terrain_analyzer" type="elevation_analyzer_node" name="elevation_analyzer_node" output="screen">
+        <rosparam command="load" file="$(find terrain_analyzer)/params/walkable.yaml" />
+    </node>
+
+</launch>

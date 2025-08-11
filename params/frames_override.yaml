@@ -1,0 +1,8 @@
+# 250808
+# To make elevation_mapping configuration compatible with others
+# map frame id : odom
+# robot position : BODY
+elevation_mapping:
+  map_frame_id: odom
+  robot_base_frame_id: BODY
+  track_point_frame_id: BODY

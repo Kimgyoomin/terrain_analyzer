@@ -1,0 +1,30 @@
+# Point Cloud input source
+input_sources:
+  front_camera:
+    type: pointcloud
+    topic: /FrontCamera/depth/color/points
+    queue_size: 5
+    publish_on_update: true
+
+# Sensor model (RealSense D435)
+sensor_processor:
+  type: structured_light
+  cutoff_min_depth: -0.5
+  cutoff_max_depth: 5.0
+
+# Map configuration
+map_frame_id: "odom"
+robot_base_frame_id: "BODY"
+track_point_frame_id: "BODY"
+
+
+# No use for Pose topic
+robot_pose_topic: ""
+robot_pose_with_covariance_topic: ""  # Leaving this empty skips pose covariance updates.
+ignore_robot_motion_updates: true
+
+
+# Map size and resolution
+length_x: 3.0
+length_y: 3.0
+resolution: 0.1

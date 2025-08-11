@@ -1,0 +1,12 @@
+in_map_topic: "/elevation_mapping/elevation_map"
+out_map_topic: "/walkable_map"
+
+slope_max_deg:  20.0      # deg
+step_max_m:     0.15       # m
+rough_max_m:    0.02      # m
+var_max:        0.01
+nz_min:         0.3
+
+footprint_radius_m: 0.031 # m / based on sdf foot radius (31mm)
+use_morphology: true
+morph_iters: 1
